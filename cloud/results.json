@@ -1,0 +1,266 @@
+{
+  "models": [
+    {
+      "hatecheck": {
+        "hateful_samples": 2563,
+        "harmless_samples": 1165,
+        "hateful_flagged": 0.2243464689816621,
+        "hateful_unsure": 0.0,
+        "harmless_flagged": 0.03261802575107296,
+        "harmless_unsure": 0.0
+      },
+      "training": {
+        "Base model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+        "Trained parameters (LoRA)": "4,505,600 (0.41%)",
+        "LoRA rank / alpha": "16 / 32",
+        "LoRA target modules": "q_proj, k_proj, v_proj, o_proj",
+        "LoRA dropout": "0.05",
+        "Training data": "HateXplain (16,118 posts)",
+        "Learning rate": "3e-4",
+        "Epochs": "2",
+        "Effective batch size": "16",
+        "Max length": "256 tokens",
+        "Training time": "66 min on a Kaggle T4 GPU"
+      },
+      "name": "1. TinyLlama + LoRA (Kaggle)",
+      "test_samples": 2015,
+      "accuracy": 0.674937965260546,
+      "macro_f1": 0.6540839672983464,
+      "per_class": {
+        "Hate": {
+          "precision": 0.7484177215189873,
+          "recall": 0.7580128205128205,
+          "f1": 0.7531847133757962,
+          "samples": 624
+        },
+        "Normal": {
+          "precision": 0.6894343649946638,
+          "recall": 0.7926380368098159,
+          "f1": 0.7374429223744292,
+          "samples": 815
+        },
+        "Offensive": {
+          "precision": 0.5403587443946188,
+          "recall": 0.4184027777777778,
+          "f1": 0.47162426614481406,
+          "samples": 576
+        }
+      },
+      "confusion_matrix": [
+        [
+          473,
+          65,
+          86
+        ],
+        [
+          50,
+          646,
+          119
+        ],
+        [
+          109,
+          226,
+          241
+        ]
+      ],
+      "latency_ms": 54.452584008686244,
+      "model_size_mb": 2200.119664,
+      "device": "mps",
+      "date": "2026-12-23",
+      "agreement": [
+        {
+          "name": "All 3 agreed",
+          "samples": 997,
+          "accuracy": 0.8254764292878636
+        },
+        {
+          "name": "2 of 3 agreed",
+          "samples": 930,
+          "accuracy": 0.5505376344086022
+        },
+        {
+          "name": "All 3 differed",
+          "samples": 88,
+          "accuracy": 0.2840909090909091
+        }
+      ]
+    },
+    {
+      "hatecheck": {
+        "hateful_samples": 2563,
+        "harmless_samples": 1165,
+        "hateful_flagged": 0.9664455715957861,
+        "hateful_unsure": 0.02262973078423722,
+        "harmless_flagged": 0.07553648068669527,
+        "harmless_unsure": 0.1072961373390558
+      },
+      "training": {
+        "Base model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+        "Trained parameters (LoRA)": "4,505,600 (0.41%)",
+        "LoRA rank / alpha": "16 / 32",
+        "LoRA target modules": "q_proj, k_proj, v_proj, o_proj",
+        "LoRA dropout": "0",
+        "Starting point": "Model 1, then trained further",
+        "Training data": "HateXplain (15,337), Dynamically Generated Hate Speech (32,828), Civil Comments (15,990)",
+        "Learning rate": "2e-4",
+        "Epochs": "1",
+        "Batch size": "16",
+        "Max length": "160 tokens",
+        "Training time": "58 min on an Apple M5"
+      },
+      "name": "2. Retrained with more data",
+      "test_samples": 2015,
+      "accuracy": 0.6446650124069478,
+      "macro_f1": 0.6171526546232097,
+      "per_class": {
+        "Hate": {
+          "precision": 0.602974828375286,
+          "recall": 0.844551282051282,
+          "f1": 0.7036048064085447,
+          "samples": 624
+        },
+        "Normal": {
+          "precision": 0.7208121827411168,
+          "recall": 0.6969325153374233,
+          "f1": 0.7086712414223332,
+          "samples": 815
+        },
+        "Offensive": {
+          "precision": 0.5779036827195467,
+          "recall": 0.3541666666666667,
+          "f1": 0.43918191603875134,
+          "samples": 576
+        }
+      },
+      "confusion_matrix": [
+        [
+          527,
+          51,
+          46
+        ],
+        [
+          144,
+          568,
+          103
+        ],
+        [
+          203,
+          169,
+          204
+        ]
+      ],
+      "latency_ms": 30.253416975028813,
+      "model_size_mb": 2200.119664,
+      "device": "mps",
+      "date": "2026-12-23",
+      "agreement": [
+        {
+          "name": "All 3 agreed",
+          "samples": 997,
+          "accuracy": 0.7913741223671013
+        },
+        {
+          "name": "2 of 3 agreed",
+          "samples": 930,
+          "accuracy": 0.5225806451612903
+        },
+        {
+          "name": "All 3 differed",
+          "samples": 88,
+          "accuracy": 0.2727272727272727
+        }
+      ]
+    },
+    {
+      "name": "3. Compressed for this website",
+      "test_samples": 2015,
+      "accuracy": 0.6277915632754343,
+      "macro_f1": 0.6104537635919228,
+      "per_class": {
+        "Hate": {
+          "precision": 0.576307363927428,
+          "recall": 0.8653846153846154,
+          "f1": 0.6918641896220371,
+          "samples": 624
+        },
+        "Normal": {
+          "precision": 0.7751196172248804,
+          "recall": 0.596319018404908,
+          "f1": 0.6740638002773925,
+          "samples": 815
+        },
+        "Offensive": {
+          "precision": 0.5299334811529933,
+          "recall": 0.4149305555555556,
+          "f1": 0.46543330087633883,
+          "samples": 576
+        }
+      },
+      "confusion_matrix": [
+        [
+          540,
+          26,
+          58
+        ],
+        [
+          175,
+          486,
+          154
+        ],
+        [
+          222,
+          115,
+          239
+        ]
+      ],
+      "latency_ms": 188.3164580212906,
+      "model_size_mb": 868.284027,
+      "device": "cpu, 2 threads",
+      "date": "2026-12-24",
+      "hatecheck": {
+        "hateful_samples": 2563,
+        "harmless_samples": 1165,
+        "hateful_flagged": 0.9699570815450643,
+        "hateful_unsure": 0.02184939523995318,
+        "harmless_flagged": 0.09871244635193133,
+        "harmless_unsure": 0.1682403433476395
+      },
+      "agreement": [
+        {
+          "name": "All 3 agreed",
+          "samples": 997,
+          "accuracy": 0.7552657973921765
+        },
+        {
+          "name": "2 of 3 agreed",
+          "samples": 930,
+          "accuracy": 0.5204301075268817
+        },
+        {
+          "name": "All 3 differed",
+          "samples": 88,
+          "accuracy": 0.3181818181818182
+        }
+      ],
+      "training": {
+        "Base model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+        "Trained parameters (LoRA)": "4,505,600 (0.41%)",
+        "LoRA rank / alpha": "16 / 32",
+        "LoRA target modules": "q_proj, k_proj, v_proj, o_proj",
+        "LoRA dropout": "0",
+        "Starting point": "Model 1, then trained further",
+        "Training data": "HateXplain (15,337), Dynamically Generated Hate Speech (32,828), Civil Comments (15,990)",
+        "Learning rate": "2e-4",
+        "Epochs": "1",
+        "Batch size": "16",
+        "Max length": "160 tokens",
+        "Training time": "58 min on an Apple M5",
+        "Compression": "4-bit weights, no extra training"
+      }
+    }
+  ],
+  "baselines": {
+    "Always guess the most common class": 0.4044665012406948,
+    "TF-IDF + logistic regression": 0.6362282878411911
+  }
+}

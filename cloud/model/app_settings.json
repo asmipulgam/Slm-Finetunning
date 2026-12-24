@@ -1,0 +1,6 @@
+{
+  "prompt": "Classify this post as Hate, Normal or Offensive.\nPost: {post}\nLabel:",
+  "max_tokens": 160,
+  "review_from": 0.2,
+  "hate_from": 0.6
+}

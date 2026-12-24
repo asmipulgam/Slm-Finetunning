@@ -1,0 +1,21 @@
+[server]
+address = "127.0.0.1"   # only this computer can open the app
+headless = false
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "none"
+
+[theme]
+base = "light"
+primaryColor = "#3b82f6"
+backgroundColor = "#f8fafc"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#1f2937"
+borderColor = "#e2e8f0"
+showWidgetBorder = true
+font = "system-ui, sans-serif"
+codeFont = "ui-monospace, monospace"

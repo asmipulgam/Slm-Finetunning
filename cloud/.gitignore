@@ -1,0 +1,5 @@
+model/*.data
+model/*.part
+.venv-build/
+__pycache__/
+.venv/
