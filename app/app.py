@@ -14,7 +14,7 @@ st.set_page_config(page_title="Hate Speech Detection Dashboard", layout="wide",
                    page_icon=Image.new("RGB", (32, 32), "#3b82f6"))
 
 st.html("""<style>
-.stMainBlockContainer {max-width: 1040px; padding-top: 2rem; padding-bottom: 3rem;}
+.stMainBlockContainer {max-width: 1040px; padding-top: 5rem; padding-bottom: 3rem;}
 h1 {font-size: 1.65rem !important; padding: 0 !important;}
 h2 {font-size: 1.35rem !important;}
 h3 {font-size: 1.05rem !important; padding: .4rem 0 !important;}
